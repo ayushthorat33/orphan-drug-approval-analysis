@@ -1,13 +1,15 @@
-"""Draw the 50 designations to label by hand (fixed seed, so it is repeatable).
-Refuses to overwrite a sheet that already exists."""
+"""Draw the two 50-row samples used to test the labels (blank, for a new reviewer).
+
+Usage:  python validation/make_sample.py      writes round1_blank.csv, round2_blank.csv
+Round 2 excludes every row used in round 1.
+"""
 from pathlib import Path
 import pandas as pd
+
 here = Path(__file__).parent
-out = here / "label_check.csv"
-if out.exists():
-    raise SystemExit("label_check.csv already exists; delete it first to start again")
 d = pd.read_csv(here.parent / "data/processed/designations.csv", dtype={"id": str}).sort_values("id")
-s = d.sample(50, random_state=2026)[["id", "generic_name", "designation"]]
-s["my_drug_type"] = ""
-s["my_area"] = ""
-s.to_csv(out, index=False, encoding="utf-8-sig")
+one = d.sample(50, random_state=2026)
+two = d[~d.id.isin(one.id)].sample(50, random_state=2027)
+for name, s in [("round1", one), ("round2", two)]:
+    s = s[["id", "generic_name", "designation"]].assign(reviewer_drug_type="", reviewer_area="")
+    s.to_csv(here / f"{name}_blank.csv", index=False, encoding="utf-8-sig")
