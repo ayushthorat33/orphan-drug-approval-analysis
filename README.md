@@ -11,17 +11,17 @@ Built from FDA's full public list: 7,929 designations and 1,483 approvals, Novem
 1. **About 1 in 5 designations is approved within 15 years** (18.5%). Dividing approvals by designations gives 14%, which is too low because recent designations have not had time to succeed.
 2. **Approval is slow.** Only 9.6% are approved within 5 years, and 15.8% within 10.
 3. **Cancer drugs are quicker, not more successful.** They lead at 5 years (11.3% vs 8.6%), are level at 10, and are slightly behind by 15 (17.2% vs 19.2%).
-4. **Antibodies and proteins do best; cell and gene therapies do worst so far.** At 10 years: 21.5% vs 8.8%. The gap remains after adjusting for cancer and era.
+4. **Antibodies and proteins do best; cell and gene therapies do worst so far.** At 10 years: 21.4% vs 8.8%. The gap remains after adjusting for cancer and era.
 5. **468 orphan exclusivity periods are still running, and 80 end in 2027.**
 
 | Approved within | 5 years | 10 years | 15 years |
 |---|---|---|---|
 | All designations | 9.6% (8.9–10.3) | 15.8% (14.9–16.8) | 18.5% (17.4–19.6) |
-| Cancer | 11.3% (10.2–12.6) | 15.8% (14.4–17.3) | 17.2% (15.6–18.9) |
+| Cancer | 11.3% (10.2–12.6) | 15.8% (14.4–17.4) | 17.2% (15.6–18.9) |
 | Non-cancer | 8.6% (7.8–9.4) | 15.8% (14.6–17.0) | 19.2% (17.8–20.6) |
-| Antibody or protein | 13.4% (11.8–15.2) | 21.5% (19.4–23.8) | 24.1% (21.8–26.6) |
-| Small molecule / other | 9.5% (8.6–10.4) | 15.1% (14.0–16.3) | 17.8% (16.6–19.2) |
-| RNA / oligonucleotide | 5.9% (3.2–10.8) | 15.2% (9.9–23.0) | 18.7% (12.3–28.0) |
+| Antibody or protein | 13.4% (11.8–15.2) | 21.4% (19.3–23.8) | 24.0% (21.7–26.5) |
+| Small molecule / other | 9.5% (8.6–10.4) | 15.1% (14.0–16.3) | 17.9% (16.6–19.2) |
+| RNA / oligonucleotide | 5.9% (3.2–10.7) | 15.1% (9.8–22.8) | 18.5% (12.1–27.6) |
 | Cell or gene therapy | 4.0% (2.8–5.9) | 8.8% (6.5–11.8) | 10.3% (7.6–13.8) |
 
 *Brackets are 95% confidence intervals.*
@@ -61,7 +61,7 @@ Full details: [`docs/METHODS.md`](docs/METHODS.md)
 ## Limitations
 
 - An orphan approval is only counted for the **designated use**. A drug may be approved for something else.
-- Keyword labels contain errors, and "Small molecule / other" also holds unrecognised peptides and codenames. Hand-check: **pending**, see `validation/`.
+- Keyword labels contain errors, and "Small molecule / other" also holds unrecognised peptides and codenames. On 50 randomly drawn designations, the rules agreed with a blind review on 96% of drug types and 94% of disease areas. The reviewer was an AI model (Claude), not a human expert. See [`validation/`](validation/README.md).
 - One drug can hold many designations, so designations are not fully independent. The unadjusted confidence intervals are somewhat too narrow.
 - Groups differ in many ways not measured here. These results describe patterns, not causes.
 
@@ -78,7 +78,7 @@ data/raw/         FDA export, unmodified (compressed)
 data/processed/   one table of designations, one of approvals
 src/              clean -> classify -> analyse -> charts
 results/          approval chances, adjusted comparison, exclusivity calendar
-validation/       50 designations to label by hand, and a scoring script
+validation/       two 50-row label checks and a scoring script
 ```
 
 ## Data and licence
