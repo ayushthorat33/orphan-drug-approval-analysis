@@ -14,9 +14,9 @@ Horizons are reported only where at least one designation has been followed that
 
 A Cox model on the same risk sets (equivalent to a Fine-Gray model here) includes cancer, drug type and era, with standard errors clustered by drug name. Reference: non-cancer, small molecule / other, 2000-2009.
 
-- Antibody or protein: 1.41 (95% CI 1.20–1.67)
+- Antibody or protein: 1.41 (95% CI 1.19–1.66)
 - Cell or gene therapy: 0.53 (95% CI 0.35–0.80)
-- Cancer: 1.02 (95% CI 0.87–1.19)
+- Cancer: 1.02 (95% CI 0.87–1.20)
 
 The cancer figure should not be read alone. The cancer and non-cancer curves cross near year 10, so a single ratio averages an early lead and a later deficit. Use the curves.
 
