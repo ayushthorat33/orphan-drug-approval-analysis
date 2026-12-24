@@ -1,4 +1,4 @@
-# Orphan Drug Clock
+# Orphan Drug Approval Analysis
 
 **How often does an FDA orphan designation become an approval, how long does it take, and which orphan exclusivities end next?**
 
